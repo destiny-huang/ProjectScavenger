@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dul5pcgu6xmwt"]
+
+[ext_resource type="Script" uid="uid://dawwan6t3ywj4" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://target.tscn" id="3_target"]
+
+[node name="Main" type="Node2D" unique_id=173034798]
+script = ExtResource("1_main")
+
+[node name="Player" parent="." unique_id=1799213836 instance=ExtResource("2_player")]
+position = Vector2(640, 360)
+
+[node name="Target1" parent="." unique_id=2054782986 instance=ExtResource("3_target")]
+position = Vector2(270, 180)
+
+[node name="Target2" parent="." unique_id=664880886 instance=ExtResource("3_target")]
+position = Vector2(1010, 180)
+
+[node name="Target3" parent="." unique_id=792075395 instance=ExtResource("3_target")]
+position = Vector2(250, 540)
+
+[node name="Target4" parent="." unique_id=959870425 instance=ExtResource("3_target")]
+position = Vector2(1030, 540)
+
+[node name="Target5" parent="." unique_id=766438160 instance=ExtResource("3_target")]
+position = Vector2(640, 120)
+
+[node name="Target6" parent="." unique_id=642539277 instance=ExtResource("3_target")]
+position = Vector2(640, 600)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1453829714]
+
+[node name="Title" type="Label" parent="UI" unique_id=889596081]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 500.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 22
+text = "PROJECT SCAVENGER — STARTER"
+
+[node name="Help" type="Label" parent="UI" unique_id=983595436]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 650.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.78, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 16
+text = "WASD Move   |   Mouse Aim   |   Left Click Shoot   |   R Reset"
+
+[node name="Hint" type="Label" parent="UI" unique_id=1361215905]
+offset_left = 20.0
+offset_top = 675.0
+offset_right = 800.0
+offset_bottom = 705.0
+theme_override_colors/font_color = Color(0.6, 0.66, 0.76, 1)
+theme_override_font_sizes/font_size = 14
+text = "Try editing move_speed, fire_interval, bullet speed, target HP and colors."
