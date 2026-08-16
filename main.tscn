@@ -12,21 +12,69 @@ position = Vector2(640, 360)
 
 [node name="Target1" parent="." unique_id=2054782986 instance=ExtResource("3_target")]
 position = Vector2(270, 180)
+attack_damage = null
+attack_range = null
+attack_interval = null
+max_hp = null
+radius = null
+move_speed = null
+detection_range = null
+stop_distance = null
 
 [node name="Target2" parent="." unique_id=664880886 instance=ExtResource("3_target")]
 position = Vector2(1010, 180)
+attack_damage = null
+attack_range = null
+attack_interval = null
+max_hp = null
+radius = null
+move_speed = null
+detection_range = null
+stop_distance = null
 
 [node name="Target3" parent="." unique_id=792075395 instance=ExtResource("3_target")]
 position = Vector2(250, 540)
+attack_damage = null
+attack_range = null
+attack_interval = null
+max_hp = null
+radius = null
+move_speed = null
+detection_range = null
+stop_distance = null
 
 [node name="Target4" parent="." unique_id=959870425 instance=ExtResource("3_target")]
 position = Vector2(1030, 540)
+attack_damage = null
+attack_range = null
+attack_interval = null
+max_hp = null
+radius = null
+move_speed = null
+detection_range = null
+stop_distance = null
 
 [node name="Target5" parent="." unique_id=766438160 instance=ExtResource("3_target")]
 position = Vector2(640, 120)
+attack_damage = null
+attack_range = null
+attack_interval = null
+max_hp = null
+radius = null
+move_speed = null
+detection_range = null
+stop_distance = null
 
 [node name="Target6" parent="." unique_id=642539277 instance=ExtResource("3_target")]
 position = Vector2(640, 600)
+attack_damage = null
+attack_range = null
+attack_interval = null
+max_hp = null
+radius = null
+move_speed = null
+detection_range = null
+stop_distance = null
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1453829714]
 

@@ -1,5 +1,13 @@
 extends Area2D
 
+@export var attack_damage: int = 10
+
+@export var attack_range: float = 55.0
+
+@export var attack_interval: float = 0.8
+
+var attack_cooldown: float = 0.0
+
 # === 可以直接修改体验的参数 ===
 
 # 敌人生命值
@@ -43,6 +51,9 @@ func _physics_process(delta: float) -> void:
 	# 如果没有找到玩家，就什么都不做
 	if not is_instance_valid(player):
 		return
+		
+	if attack_cooldown > 0.0:
+		attack_cooldown -= delta
 
 	# 计算“敌人 → 玩家”的向量
 	var to_player := player.global_position - global_position
@@ -52,6 +63,9 @@ func _physics_process(delta: float) -> void:
 
 	# 判断玩家有没有进入警戒范围
 	var should_chase := distance_to_player <= detection_range
+
+	if distance_to_player <= attack_range:
+		attack_player()
 
 	# 如果追击状态发生变化，就重新绘制敌人
 	if should_chase != is_chasing:
@@ -117,3 +131,15 @@ func _draw() -> void:
 		Color(0.35, 0.95, 0.48, 1.0),
 		true
 	)
+
+func attack_player() -> void:
+	if attack_cooldown > 0.0:
+		return
+
+	if not is_instance_valid(player):
+		return
+
+	if player.has_method("take_damage"):
+		player.take_damage(attack_damage)
+
+	attack_cooldown = attack_interval
