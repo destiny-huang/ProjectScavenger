@@ -53,13 +53,18 @@ func _process(
 		and not e_was_down
 	):
 		if player_in_range.has_method(
-			"equip_weapon"
+			"pickup_item"
 		):
-			player_in_range.equip_weapon(
-				weapon_id
+
+			var remaining = (
+				player_in_range.pickup_item(
+					weapon_id,
+					1
+				)
 			)
 
-			queue_free()
+			if remaining == 0:
+				queue_free()
 
 
 	e_was_down = e_down
@@ -70,7 +75,7 @@ func _on_body_entered(
 ) -> void:
 
 	if body.has_method(
-		"equip_weapon"
+		"pickup_item"
 	):
 		player_in_range = body
 

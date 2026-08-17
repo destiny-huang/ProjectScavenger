@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var move_speed: float = 300.0
 @export var player_radius: float = 20.0
 
+@onready var inventory: InventorySystem = $Inventory
 
 const BULLET_SCENE := preload(
 	"res://bullet.tscn"
@@ -36,6 +37,11 @@ signal weapon_changed(
 var hp: int
 var is_dead: bool = false
 
+var weapon_magazines := {
+	"pistol": 0,
+	"smg": 0,
+	"rifle": 0
+}
 
 # ==================================================
 # 武器数据库
@@ -45,6 +51,7 @@ var weapon_presets: Dictionary = {
 
 	"pistol": {
 		"name": "手枪",
+		"ammo_id": "pistol_ammo",
 
 		"fire_interval": 0.28,
 		"magazine_size": 12,
@@ -74,6 +81,7 @@ var weapon_presets: Dictionary = {
 
 	"smg": {
 		"name": "冲锋枪",
+		"ammo_id": "rifle_ammo",
 
 		"fire_interval": 0.07,
 		"magazine_size": 30,
@@ -165,8 +173,16 @@ var reload_key_was_down: bool = false
 func _ready() -> void:
 	hp = max_hp
 
+	# 初始给玩家一把空手枪
+	inventory.add_item(
+		"pistol",
+		1
+	)
+
+	inventory.select_slot(0)
+
 	equip_weapon(
-		weapon_id
+		"pistol"
 	)
 
 	health_changed.emit(
@@ -330,9 +346,35 @@ func shoot() -> void:
 	if is_dead:
 		return
 
+	var ammo_id := str(
+		weapon["ammo_id"]
+	)
+
 
 	if current_ammo <= 0:
 		start_reload()
+		return
+
+
+	if inventory.get_total_count(
+		ammo_id
+	) <= 0:
+
+		current_ammo = 0
+
+		weapon_magazines[
+			weapon_id
+		] = 0
+
+		ammo_changed.emit(
+			current_ammo,
+			int(
+				weapon["magazine_size"]
+			)
+		)
+
+		print("咔哒——没有弹药")
+
 		return
 
 
@@ -372,7 +414,21 @@ func shoot() -> void:
 	# 消耗弹药
 	# ----------------------------------------------
 
+	var removed := inventory.remove_item(
+		ammo_id,
+		1
+	)
+
+
+	if removed <= 0:
+		return
+
+
 	current_ammo -= 1
+
+	weapon_magazines[
+		weapon_id
+	] = current_ammo
 
 	ammo_changed.emit(
 		current_ammo,
@@ -423,12 +479,39 @@ func shoot() -> void:
 
 
 func start_reload() -> void:
+
 	if is_reloading:
 		return
 
-	if current_ammo >= int(
+	if weapon.is_empty():
+		return
+
+
+	var magazine_size := int(
 		weapon["magazine_size"]
-	):
+	)
+
+	if current_ammo >= magazine_size:
+		return
+
+
+	var ammo_id := str(
+		weapon["ammo_id"]
+	)
+
+
+	var available := inventory.get_total_count(
+		ammo_id
+	)
+
+
+	if available <= 0:
+		print(
+			"没有 ",
+			weapon["name"],
+			" 对应弹药"
+		)
+
 		return
 
 
@@ -438,18 +521,39 @@ func start_reload() -> void:
 		weapon["reload_time"]
 	)
 
+
 	print(
 		"开始换弹：",
 		weapon["name"]
 	)
 
-
 func finish_reload() -> void:
+
 	is_reloading = false
 
-	current_ammo = int(
-		weapon["magazine_size"]
+
+	var ammo_id := str(
+		weapon["ammo_id"]
 	)
+
+
+	var available := inventory.get_total_count(
+		ammo_id
+	)
+
+
+	current_ammo = mini(
+		int(
+			weapon["magazine_size"]
+		),
+		available
+	)
+
+
+	weapon_magazines[
+		weapon_id
+	] = current_ammo
+
 
 	ammo_changed.emit(
 		current_ammo,
@@ -457,6 +561,7 @@ func finish_reload() -> void:
 			weapon["magazine_size"]
 		)
 	)
+
 
 	print(
 		"换弹完成：",
@@ -482,11 +587,14 @@ func equip_weapon(
 
 
 	current_ammo = int(
-		weapon["magazine_size"]
+		weapon_magazines.get(
+			new_weapon_id,
+			0
+		)
 	)
 
-	is_reloading = false
 
+	is_reloading = false
 	reload_timer = 0.0
 
 
@@ -495,6 +603,7 @@ func equip_weapon(
 			weapon["name"]
 		)
 	)
+
 
 	ammo_changed.emit(
 		current_ammo,
@@ -682,3 +791,90 @@ func die() -> void:
 
 
 	player_died.emit()
+
+func _unhandled_input(
+	event: InputEvent
+) -> void:
+
+	if not (
+		event is InputEventKey
+	):
+		return
+
+	if not event.pressed:
+		return
+
+	if event.echo:
+		return
+
+
+	var slot_index := -1
+
+
+	match event.physical_keycode:
+
+		KEY_1:
+			slot_index = 0
+
+		KEY_2:
+			slot_index = 1
+
+		KEY_3:
+			slot_index = 2
+
+		KEY_4:
+			slot_index = 3
+
+		KEY_5:
+			slot_index = 4
+
+		KEY_6:
+			slot_index = 5
+
+		KEY_7:
+			slot_index = 6
+
+		KEY_8:
+			slot_index = 7
+
+
+	if slot_index == -1:
+		return
+
+
+	inventory.select_slot(
+		slot_index
+	)
+
+
+	var slot: Dictionary = inventory.get_slot(
+		slot_index
+	)
+
+
+	var item_id := str(
+		slot["item_id"]
+	)
+
+
+	if item_id == "":
+		return
+
+
+	if inventory.get_item_type(
+		item_id
+	) == "weapon":
+
+		equip_weapon(
+			item_id
+		)
+
+func pickup_item(
+	item_id: String,
+	amount: int
+) -> int:
+
+	return inventory.add_item(
+		item_id,
+		amount
+	)

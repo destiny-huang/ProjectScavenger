@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c4o622fhno8ws"]
+
+[ext_resource type="Script" uid="uid://ci734ud1red1p" path="res://scripts/item_pickup.gd" id="1_im1t2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f8kx6"]
+radius = 28.0
+
+[node name="ItemPickup" type="Area2D" unique_id=1816711244]
+collision_layer = 0
+script = ExtResource("1_im1t2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=106747363]
+shape = SubResource("CircleShape2D_f8kx6")
+
+[node name="HintLabel" type="Label" parent="." unique_id=1468600840]
+offset_left = -80.0
+offset_top = 55.0
+offset_right = 80.0
+offset_bottom = 85.0
+text = "[E] 拾取弹药"

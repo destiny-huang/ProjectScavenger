@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://dul5pcgu6xmwt"]
 
 [ext_resource type="Script" uid="uid://dawwan6t3ywj4" path="res://scripts/main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://c44v33ocl1wyn" path="res://player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://target.tscn" id="3_target"]
 [ext_resource type="Script" uid="uid://ttdgmurtfd6t" path="res://scripts/hud.gd" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bh75655qkopd" path="res://weapon_pickup.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://c4o622fhno8ws" path="res://item_pickup.tscn" id="6_7mycd"]
 
 [node name="Main" type="Node2D" unique_id=173034798]
 script = ExtResource("1_main")
@@ -76,6 +77,8 @@ text = "HP 100 / 100"
 
 [node name="LowHealthEffect" type="ColorRect" parent="UI" unique_id=1540307457]
 z_index = -10
+offset_left = 3.0
+offset_top = 5.0
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
@@ -113,6 +116,12 @@ offset_right = 1230.0
 offset_bottom = 148.0
 text = "弹药：12 / 12"
 
+[node name="InventoryBar" type="HBoxContainer" parent="UI" unique_id=1313456694]
+offset_left = 160.0
+offset_top = 620.0
+offset_right = 200.0
+offset_bottom = 660.0
+
 [node name="GameCamera" type="Camera2D" parent="." unique_id=1028178929]
 position = Vector2(640, 360)
 
@@ -122,3 +131,15 @@ position = Vector2(520, 360)
 [node name="RiflePickup" parent="." unique_id=957572138 instance=ExtResource("5_lquwl")]
 position = Vector2(760, 360)
 weapon_id = "rifle"
+
+[node name="SMGAmmo1" parent="." unique_id=1816711244 instance=ExtResource("6_7mycd")]
+position = Vector2(430, 300)
+amount = 120
+
+[node name="SMGAmmo2" parent="." unique_id=763186268 instance=ExtResource("6_7mycd")]
+position = Vector2(430, 430)
+amount = 140
+
+[node name="RifleAmmo1" parent="." unique_id=1529709132 instance=ExtResource("6_7mycd")]
+position = Vector2(850, 360)
+item_id = "rifle_ammo"

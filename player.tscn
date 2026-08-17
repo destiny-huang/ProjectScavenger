@@ -1,14 +1,17 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://c44v33ocl1wyn"]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://cm1fe50hxbg4t" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://dskayp8eda32s" path="res://scripts/inventory.gd" id="2_onrkg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 20.0
 
-[node name="Player" type="CharacterBody2D"]
-collision_layer = 1
+[node name="Player" type="CharacterBody2D" unique_id=1951853090]
 collision_mask = 0
 script = ExtResource("1_player")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1930881015]
 shape = SubResource("CircleShape_player")
+
+[node name="Inventory" type="Node" parent="." unique_id=1975692215]
+script = ExtResource("2_onrkg")
