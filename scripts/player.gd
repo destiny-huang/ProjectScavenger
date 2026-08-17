@@ -81,7 +81,7 @@ var weapon_presets: Dictionary = {
 
 	"smg": {
 		"name": "冲锋枪",
-		"ammo_id": "rifle_ammo",
+		"ammo_id": "smg_ammo",
 
 		"fire_interval": 0.07,
 		"magazine_size": 30,
@@ -111,6 +111,7 @@ var weapon_presets: Dictionary = {
 
 	"rifle": {
 		"name": "步枪",
+		"ammo_id": "rifle_ammo",
 
 		"fire_interval": 0.14,
 		"magazine_size": 20,

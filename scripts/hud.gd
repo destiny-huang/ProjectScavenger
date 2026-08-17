@@ -14,7 +14,15 @@ const LOW_HEALTH_SHADER := preload(
 @onready var weapon_label: Label = $WeaponLabel
 @onready var ammo_label: Label = $AmmoLabel
 
+@onready var inventory_bar: HBoxContainer = $InventoryBar
+
 var player
+
+var inventory: InventorySystem
+
+var inventory_slot_panels: Array[ColorRect] = []
+var inventory_name_labels: Array[Label] = []
+var inventory_amount_labels: Array[Label] = []
 
 var health_ratio: float = 1.0
 
@@ -27,6 +35,18 @@ var effect_material: ShaderMaterial
 
 func _ready() -> void:
 	player = get_parent().get_node("Player")
+
+	inventory = player.inventory
+
+	inventory.inventory_changed.connect(
+		_refresh_inventory
+	)
+
+	inventory.selection_changed.connect(
+		_on_inventory_selection_changed
+	)
+
+	_build_inventory_ui()
 
 	# 监听生命值变化
 	player.health_changed.connect(_on_health_changed)
@@ -65,6 +85,8 @@ func _ready() -> void:
 		player.current_ammo,
 		player.get_magazine_size()
 	)
+	
+	_refresh_inventory()
 
 
 func _process(delta: float) -> void:
@@ -182,3 +204,254 @@ func _on_ammo_changed(
 			magazine_size
 		]
 	)
+
+func _build_inventory_ui() -> void:
+
+	for child in inventory_bar.get_children():
+		child.queue_free()
+
+
+	inventory_slot_panels.clear()
+	inventory_name_labels.clear()
+	inventory_amount_labels.clear()
+
+
+	for i in range(
+		InventorySystem.SLOT_COUNT
+	):
+
+		var slot_panel := ColorRect.new()
+
+		slot_panel.custom_minimum_size = Vector2(
+			105.0,
+			72.0
+		)
+
+		slot_panel.color = Color(
+			0.10,
+			0.12,
+			0.16,
+			0.92
+		)
+
+		slot_panel.mouse_filter = (
+			Control.MOUSE_FILTER_IGNORE
+		)
+
+		inventory_bar.add_child(
+			slot_panel
+		)
+
+
+		# 快捷键编号：1 ~ 8
+		var key_label := Label.new()
+
+		key_label.text = str(
+			i + 1
+		)
+
+		key_label.position = Vector2(
+			6.0,
+			3.0
+		)
+
+		key_label.size = Vector2(
+			25.0,
+			20.0
+		)
+
+		key_label.add_theme_font_size_override(
+			"font_size",
+			13
+		)
+
+		slot_panel.add_child(
+			key_label
+		)
+
+
+		# 物品名称
+		var name_label := Label.new()
+
+		name_label.position = Vector2(
+			5.0,
+			23.0
+		)
+
+		name_label.size = Vector2(
+			95.0,
+			38.0
+		)
+
+		name_label.horizontal_alignment = (
+			HORIZONTAL_ALIGNMENT_CENTER
+		)
+
+		name_label.vertical_alignment = (
+			VERTICAL_ALIGNMENT_CENTER
+		)
+
+		name_label.add_theme_font_size_override(
+			"font_size",
+			12
+		)
+
+		slot_panel.add_child(
+			name_label
+		)
+
+
+		# 右下角堆叠数量
+		var amount_label := Label.new()
+
+		amount_label.position = Vector2(
+			63.0,
+			50.0
+		)
+
+		amount_label.size = Vector2(
+			36.0,
+			18.0
+		)
+
+		amount_label.horizontal_alignment = (
+			HORIZONTAL_ALIGNMENT_RIGHT
+		)
+
+		amount_label.add_theme_font_size_override(
+			"font_size",
+			13
+		)
+
+		slot_panel.add_child(
+			amount_label
+		)
+
+
+		inventory_slot_panels.append(
+			slot_panel
+		)
+
+		inventory_name_labels.append(
+			name_label
+		)
+
+		inventory_amount_labels.append(
+			amount_label
+		)
+
+func _refresh_inventory() -> void:
+
+	for i in range(
+		InventorySystem.SLOT_COUNT
+	):
+
+		var slot: Dictionary = (
+			inventory.get_slot(i)
+		)
+
+		var item_id: String = str(
+			slot["item_id"]
+		)
+
+		var amount: int = int(
+			slot["amount"]
+		)
+
+
+		# 空格子
+		if item_id == "":
+
+			inventory_name_labels[i].text = ""
+			inventory_amount_labels[i].text = ""
+
+
+		# 有物品
+		else:
+
+			inventory_name_labels[i].text = (
+				inventory.get_item_display_name(
+					item_id
+				)
+			)
+
+
+			# 只有可以堆叠的弹药显示数量
+			if (
+				inventory.get_item_type(
+					item_id
+				) == "ammo"
+			):
+
+				inventory_amount_labels[i].text = (
+					str(amount)
+				)
+
+			else:
+
+				inventory_amount_labels[i].text = ""
+
+	_update_inventory_selection()
+	
+
+func _on_inventory_selection_changed(
+	_index: int
+) -> void:
+
+	_update_inventory_selection()
+
+
+func _update_inventory_selection() -> void:
+
+	for i in range(
+		inventory_slot_panels.size()
+	):
+
+		if i == inventory.selected_index:
+
+			inventory_slot_panels[i].color = Color(
+				0.22,
+				0.48,
+				0.72,
+				0.96
+			)
+
+		else:
+
+			inventory_slot_panels[i].color = Color(
+				0.10,
+				0.12,
+				0.16,
+				0.92
+			)
+
+func _on_inventory_selection_changed(
+	_index: int
+) -> void:
+
+	_update_inventory_selection()
+
+
+func _update_inventory_selection() -> void:
+
+	for i in range(
+		inventory_slot_panels.size()
+	):
+
+		if i == inventory.selected_index:
+
+			inventory_slot_panels[i].color = Color(
+				0.22,
+				0.48,
+				0.72,
+				0.96
+			)
+
+		else:
+
+			inventory_slot_panels[i].color = Color(
+				0.10,
+				0.12,
+				0.16,
+				0.92
+			)
