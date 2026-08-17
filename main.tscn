@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dawwan6t3ywj4" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://target.tscn" id="3_target"]
+[ext_resource type="Script" uid="uid://ttdgmurtfd6t" path="res://scripts/hud.gd" id="4_1bvp3"]
 
 [node name="Main" type="Node2D" unique_id=173034798]
 script = ExtResource("1_main")
@@ -12,71 +13,24 @@ position = Vector2(640, 360)
 
 [node name="Target1" parent="." unique_id=2054782986 instance=ExtResource("3_target")]
 position = Vector2(270, 180)
-attack_damage = null
-attack_range = null
-attack_interval = null
-max_hp = null
-radius = null
-move_speed = null
-detection_range = null
-stop_distance = null
 
 [node name="Target2" parent="." unique_id=664880886 instance=ExtResource("3_target")]
 position = Vector2(1010, 180)
-attack_damage = null
-attack_range = null
-attack_interval = null
-max_hp = null
-radius = null
-move_speed = null
-detection_range = null
-stop_distance = null
 
 [node name="Target3" parent="." unique_id=792075395 instance=ExtResource("3_target")]
 position = Vector2(250, 540)
-attack_damage = null
-attack_range = null
-attack_interval = null
-max_hp = null
-radius = null
-move_speed = null
-detection_range = null
-stop_distance = null
 
 [node name="Target4" parent="." unique_id=959870425 instance=ExtResource("3_target")]
 position = Vector2(1030, 540)
-attack_damage = null
-attack_range = null
-attack_interval = null
-max_hp = null
-radius = null
-move_speed = null
-detection_range = null
-stop_distance = null
 
 [node name="Target5" parent="." unique_id=766438160 instance=ExtResource("3_target")]
 position = Vector2(640, 120)
-attack_damage = null
-attack_range = null
-attack_interval = null
-max_hp = null
-radius = null
-move_speed = null
-detection_range = null
-stop_distance = null
 
 [node name="Target6" parent="." unique_id=642539277 instance=ExtResource("3_target")]
 position = Vector2(640, 600)
-attack_damage = null
-attack_range = null
-attack_interval = null
-max_hp = null
-radius = null
-move_speed = null
-detection_range = null
-stop_distance = null
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1453829714]
+script = ExtResource("4_1bvp3")
 
 [node name="Title" type="Label" parent="UI" unique_id=889596081]
 offset_left = 20.0
@@ -103,3 +57,18 @@ offset_bottom = 705.0
 theme_override_colors/font_color = Color(0.6, 0.66, 0.76, 1)
 theme_override_font_sizes/font_size = 14
 text = "Try editing move_speed, fire_interval, bullet speed, target HP and colors."
+
+[node name="HealthBar" type="ProgressBar" parent="UI" unique_id=295031130]
+offset_left = 950.0
+offset_top = 25.0
+offset_right = 1230.0
+offset_bottom = 53.0
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="UI" unique_id=1297701957]
+offset_left = 950.0
+offset_top = 55.0
+offset_right = 1230.0
+offset_bottom = 79.0
+text = "HP 100 / 100"
