@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://target.tscn" id="3_target"]
 [ext_resource type="Script" uid="uid://ttdgmurtfd6t" path="res://scripts/hud.gd" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bh75655qkopd" path="res://weapon_pickup.tscn" id="5_lquwl"]
 
 [node name="Main" type="Node2D" unique_id=173034798]
 script = ExtResource("1_main")
@@ -97,3 +98,27 @@ text = "
 YOU DIED
 
 按 R 重新开始"
+
+[node name="WeaponLabel" type="Label" parent="UI" unique_id=1241493871]
+offset_left = 950.0
+offset_top = 90.0
+offset_right = 1230.0
+offset_bottom = 114.0
+text = "武器：手枪"
+
+[node name="AmmoLabel" type="Label" parent="UI" unique_id=488416943]
+offset_left = 950.0
+offset_top = 118.0
+offset_right = 1230.0
+offset_bottom = 148.0
+text = "弹药：12 / 12"
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=1028178929]
+position = Vector2(640, 360)
+
+[node name="SMGPickup" parent="." unique_id=936986389 instance=ExtResource("5_lquwl")]
+position = Vector2(520, 360)
+
+[node name="RiflePickup" parent="." unique_id=957572138 instance=ExtResource("5_lquwl")]
+position = Vector2(760, 360)
+weapon_id = "rifle"

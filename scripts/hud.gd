@@ -11,6 +11,8 @@ const LOW_HEALTH_SHADER := preload(
 @onready var low_health_effect: ColorRect = $LowHealthEffect
 @onready var death_overlay: ColorRect = $DeathOverlay
 
+@onready var weapon_label: Label = $WeaponLabel
+@onready var ammo_label: Label = $AmmoLabel
 
 var player
 
@@ -32,6 +34,14 @@ func _ready() -> void:
 	# 监听玩家死亡
 	player.player_died.connect(_on_player_died)
 
+	player.weapon_changed.connect(
+		_on_weapon_changed
+	)
+
+	player.ammo_changed.connect(
+		_on_ammo_changed
+	)
+
 	# 创建 ShaderMaterial
 	effect_material = ShaderMaterial.new()
 	effect_material.shader = LOW_HEALTH_SHADER
@@ -45,6 +55,15 @@ func _ready() -> void:
 	_on_health_changed(
 		player.hp,
 		player.max_hp
+	)
+	
+	_on_weapon_changed(
+		player.get_weapon_display_name()
+	)
+
+	_on_ammo_changed(
+		player.current_ammo,
+		player.get_magazine_size()
 	)
 
 
@@ -141,3 +160,25 @@ func _on_health_changed(
 
 func _on_player_died() -> void:
 	death_overlay.visible = true
+	
+func _on_weapon_changed(
+	display_name: String
+) -> void:
+
+	weapon_label.text = (
+		"武器：" + display_name
+	)
+
+
+func _on_ammo_changed(
+	current_ammo: int,
+	magazine_size: int
+) -> void:
+
+	ammo_label.text = (
+		"弹药：%d / %d"
+		% [
+			current_ammo,
+			magazine_size
+		]
+	)
